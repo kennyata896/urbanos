@@ -1,0 +1,7 @@
+[
+    { "id": "locationA", "name": "Jabalpur Station", "coords": [79.93, 23.18] },
+    { "id": "locationB", "name": "Madan Mahal Fort", "coords": [79.98, 23.16] },
+    { "id": "locationC", "name": "Dumna Nature Reserve", "coords": [80.05, 23.22] },
+    { "id": "locationD", "name": "Rani Durgavati Museum", "coords": [79.94, 23.17] },
+    { "id": "locationE", "name": "Tilwara Ghat", "coords": [79.88, 23.10] }
+]

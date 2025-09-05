@@ -1,0 +1,11 @@
+[
+  { "coords": [79.94, 23.17], "congestion": 8 },
+  { "coords": [79.95, 23.165], "congestion": 6 },
+  { "coords": [80.00, 23.16], "congestion": 9 },
+  { "coords": [79.97, 23.178], "congestion": 7 },
+  { "coords": [79.942, 23.171], "congestion": 9 },
+  { "coords": [79.945, 23.168], "congestion": 5 },
+  { "coords": [79.998, 23.162], "congestion": 10 },
+  { "coords": [79.98, 23.155], "congestion": 4 },
+  { "coords": [79.955, 23.18], "congestion": 8 }
+]
