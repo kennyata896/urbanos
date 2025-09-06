@@ -7,5 +7,6 @@
   { "coords": [79.945, 23.168], "congestion": 5 },
   { "coords": [79.998, 23.162], "congestion": 10 },
   { "coords": [79.98, 23.155], "congestion": 4 },
-  { "coords": [79.955, 23.18], "congestion": 8 }
+  { "coords": [79.955, 23.18], "congestion": 8 },
+  { "coords": [79.965, 23.175], "congestion": 9, "name": "High Traffic Junction Demo" }
 ]

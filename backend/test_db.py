@@ -1,37 +1,16 @@
+from pymongo import MongoClient
 import os
 from dotenv import load_dotenv
-from pymongo import MongoClient
-from pymongo.errors import ConnectionFailure
 
-# Load the .env file from the current directory
 load_dotenv()
-
-# Get the connection string
 MONGO_URI = os.getenv("MONGO_URI")
+client = MongoClient(MONGO_URI)
+db = client.get_database("urbanoscluster")
 
-print("--- Database Connection Test ---")
+# Move crimes slightly north (0.02 ~ 2km)
+for crime in db.crimes.find():
+    if "coords" in crime:
+        new_coords = [crime["coords"][0], crime["coords"][1] + 0.02]
+        db.crimes.update_one({"_id": crime["_id"]}, {"$set": {"coords": new_coords}})
 
-if not MONGO_URI:
-    print("!!! FAILED: MONGO_URI not found in .env file.")
-    print("!!! Please ensure a .env file exists in the /backend directory and contains your connection string.")
-else:
-    print(">>> Found MONGO_URI in .env file.")
-    try:
-        # Create a new client and connect to the server
-        client = MongoClient(MONGO_URI)
-        
-        # The ismaster command is cheap and does not require auth.
-        client.admin.command('ismaster')
-        
-        print(">>> SUCCESS: Successfully connected to MongoDB server!")
-        print(">>> The issue is likely not your IP address or password.")
-
-    except ConnectionFailure as e:
-        print("!!! FAILED: Could not connect to MongoDB.")
-        print("!!! LIKELY CAUSE: Your current IP address is not whitelisted in MongoDB Atlas.")
-        print(f"!!! ERROR DETAILS: {e}")
-    except Exception as e:
-        print(f"!!! FAILED: An unexpected error occurred.")
-        print(f"!!! ERROR DETAILS: {e}")
-
-print("--- End of Test ---")
+print("✅ Crime zones moved north successfully.")
